@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1fbfa">
+<title>{% block title %}SonoCare · Ultrasound AI Study{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><nav aria-label="Main navigation">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">✚</span><span>Sono<span class="brand-accent">Care</span><small>ULTRASOUND AI STUDY</small></span></a>
+  <div class="links">
+    <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %}>Image analysis</a>
+    <a href="{{ url_for('results') }}" {% if request.endpoint == 'results' %}aria-current="page"{% endif %}>Model results</a>
+  </div>
+  <span class="status-pill"><i></i> Research demo</span>
+</nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer><span class="footer-cross">✚</span> Educational research project · BreastMNIST <span>For learning and demonstration only</span></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "threshold": 0.2513253092765808,
+  "image_size": [
+    128,
+    128
+  ],
+  "color_mode": "grayscale",
+  "pixel_scale_divisor": 255.0,
+  "labels": {
+    "0": "Normal/benign",
+    "1": "Malignant"
+  }
+}

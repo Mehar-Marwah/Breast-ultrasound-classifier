@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Model results · SonoCare{% endblock %}
+{% block content %}
+<div class="results-hero"><span class="eyebrow"><span class="eyebrow-dot"></span> MODEL PERFORMANCE</span><h1>What the model<br><span>found.</span></h1><p class="intro">A transparent look at the BreastMNIST CNN’s exploratory test results and the selected decision threshold.</p></div>
+<div class="cards">
+  <section class="panel stat-card stat-teal"><span class="stat-icon">◉</span><span class="stat-label">TEST ROC-AUC</span><strong>0.796</strong><p>Discrimination across thresholds</p></section>
+  <section class="panel stat-card stat-pink"><span class="stat-icon">↗</span><span class="stat-label">TEST SENSITIVITY</span><strong>76.2%</strong><p>32 of 42 malignant images caught</p></section>
+  <section class="panel stat-card stat-blue"><span class="stat-icon">◎</span><span class="stat-label">TEST SPECIFICITY</span><strong>72.8%</strong><p>83 of 114 normal/benign images not flagged</p></section>
+</div>
+<section class="panel table-panel">
+  <div class="section-heading"><span class="step">↔</span><div><h2>Threshold comparison</h2><p>Same set of 156 test images</p></div></div>
+  <div class="table-wrap"><table>
+  <thead><tr><th scope="col">Test outcome</th><th scope="col">Default <span class="table-chip chip-gray">0.50</span></th><th scope="col">Validation-selected <span class="table-chip chip-teal">{{ "%.3f"|format(threshold) }}</span></th></tr></thead>
+  <tbody>
+  <tr><th scope="row">Malignant images caught</th><td>0 / 42</td><td><strong class="good">32 / 42</strong></td></tr>
+  <tr><th scope="row">Malignant images missed</th><td>42</td><td>10</td></tr>
+  <tr><th scope="row">Normal/benign images falsely flagged</th><td>0 / 114</td><td>31 / 114</td></tr>
+  <tr><th scope="row">Overall accuracy</th><td>73.1%</td><td>73.7%</td></tr>
+  </tbody></table></div>
+  <p class="muted results-caption">On the validation split, the selected threshold reached 81.0% sensitivity and 68.4% specificity. Test results had already been examined before the comparison.</p>
+</section>
+<div class="bottom-note"><span>ⓘ</span><p><strong>Interpret with care.</strong> These are results from an educational project and a limited dataset. They do not establish clinical performance or suitability for patient care.</p></div>
+{% endblock %}
